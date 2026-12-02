@@ -76,7 +76,7 @@ npx @11ty/eleventy
 
 ```
 /
-├─ Pieces/              # Project entries (content)
+├─ pieces/              # Project entries (content)
 ├─ _includes/           # Layouts, templates, partials
 ├─ _data/               # Global data + registries
 ├─ assets/              # Source CSS, JS, images

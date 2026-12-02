@@ -16,7 +16,7 @@ export default function (eleventyConfig) {
     console.log("Eleventy config loaded: passthrough enabled");
 
     eleventyConfig.addCollection("categories", (collection) => {
-        const items = collection.getFilteredByGlob("./Pieces/**/*.{njk,md}");
+        const items = collection.getFilteredByGlob("./pieces/**/*.{njk,md}");
         const categories = {};
 
         for (const item of items) {
@@ -40,13 +40,13 @@ export default function (eleventyConfig) {
     });
 
     eleventyConfig.addCollection("projects", (collection) => {
-        return collection.getFilteredByGlob("./Pieces/**/*.{njk,md}");
+        return collection.getFilteredByGlob("./pieces/**/*.{njk,md}");
     });
 
     // Sort by date (newest first)
     eleventyConfig.addCollection("projectsByDate", (collection) => {
         return collection
-            .getFilteredByGlob("./Pieces/**/*.{njk,md}")
+            .getFilteredByGlob("./pieces/**/*.{njk,md}")
             .sort((a, b) => {
                 const dateA = Date.parse(a.data.date) || 0;
                 const dateB = Date.parse(b.data.date) || 0;
@@ -57,7 +57,7 @@ export default function (eleventyConfig) {
 // Sort alphabetically by title
     eleventyConfig.addCollection("projectsByTitle", (collection) => {
         return collection
-            .getFilteredByGlob("./Pieces/**/*.{njk,md}")
+            .getFilteredByGlob("./pieces/**/*.{njk,md}")
             .sort((a, b) => {
                 const titleA = (a.data.title || "").toLowerCase();
                 const titleB = (b.data.title || "").toLowerCase();
@@ -68,7 +68,7 @@ export default function (eleventyConfig) {
 // Sort by category, then title
     eleventyConfig.addCollection("projectsByCategory", (collection) => {
         return collection
-            .getFilteredByGlob("./Pieces/**/*.{njk,md}")
+            .getFilteredByGlob("./pieces/**/*.{njk,md}")
             .sort((a, b) => {
                 const catA = (a.data.category || "").toLowerCase();
                 const catB = (b.data.category || "").toLowerCase();

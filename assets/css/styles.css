@@ -1293,44 +1293,44 @@ img {
 
 .sproots
 {
-  background-image: url("/content/images/portfolio/sproots/sproots-banner.png");
+  background-image: url("/images/sproots1.png");
 }
 
 .ogre
 {
-  background-image: url("/content/images/portfolio/ogre/ogre-thumbnail.png");
+  background-image: url("/images/ld-ogre-thumbnail.png");
 }
 
 .pillars
 {
-  background-image: url("/content/images/portfolio/pillars/pillars-thumbnail.png");
+  background-image: url("/images/ld-pillars-1.png");
 }
 
 .xbox-ui
 {
-  background-image: url("/content/images/portfolio/xboxui/xbox-ui-thumb.png");
+  background-image: url("/images/ui-xbox-1.png");
 
 }
 .himenu
 {
-  background-image: url("/content/images/portfolio/haloui/halo-ui-thumb.png");
+  background-image: url("/images/ui-halo-thumb.png");
 
 }
 .receiverui
 {
-  background-image: url("/content/images/portfolio/receiverui/receiver-ui-thumb.png");
+  background-image: url("/images/ui-receiver-1.png");
 
 }
 
 .scopic
 {
-  background-image: url("/content/images/portfolio/scopic.png");
+  background-image: url("/images/scopic.png");
 
 }
 
 .verisimilis
   {
-  background-image: url("/content/images/verisimilis.png");
+  background-image: url("/images/verisimilis.png");
   width: 35vw;
 
 }
