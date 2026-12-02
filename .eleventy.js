@@ -1,8 +1,15 @@
+import { readdirSync } from "node:fs";
+import { basename, extname } from "node:path";
+
 export default function (eleventyConfig) {
+
+    const supportedBannerExtensions = new Set([".gif", ".jpeg", ".jpg", ".png", ".webp"]);
+    const availableImages = readdirSync(new URL("./images/", import.meta.url));
 
     // ✅ PASSTHROUGH — must be at top-level
     eleventyConfig.addPassthroughCopy({
-        "assets": "assets"
+        "assets": "assets",
+        "images": "images"
     });
 
     // ✅ sanity log (important)
@@ -40,7 +47,11 @@ export default function (eleventyConfig) {
     eleventyConfig.addCollection("projectsByDate", (collection) => {
         return collection
             .getFilteredByGlob("./Pieces/**/*.{njk,md}")
-            .sort((a, b) => b.date - a.date);
+            .sort((a, b) => {
+                const dateA = Date.parse(a.data.date) || 0;
+                const dateB = Date.parse(b.data.date) || 0;
+                return dateB - dateA;
+            });
     });
 
 // Sort alphabetically by title
@@ -133,6 +144,21 @@ export default function (eleventyConfig) {
             .replace(/(^-|-$)/g, "");
     });
     
+    eleventyConfig.addFilter("projectBanner", (project) => {
+        const inputPath = project?.inputPath;
+        if (!inputPath) return project?.data?.heroImage || "";
+
+        const projectName = basename(inputPath, extname(inputPath)).toLowerCase();
+        const expectedName = `${projectName}1`;
+        const banner = availableImages.find((image) => {
+            const extension = extname(image).toLowerCase();
+            const imageName = basename(image, extname(image)).toLowerCase();
+            return supportedBannerExtensions.has(extension) && imageName === expectedName;
+        });
+
+        return banner ? `/images/${banner}` : project.data.heroImage || "";
+    });
+
     return {
         dir: {
             input: ".",

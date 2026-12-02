@@ -13,7 +13,6 @@ body{
     font-family: helvetica;
     font-style: normal;
     font-weight: bold;
-    font-variant: ;
     font-size: 10pt;
     margin: 0;
     cursor:crosshair;
@@ -45,7 +44,7 @@ h1  {
     font-style: normal;
     font-variant: inherit;
     font-size: 6.5em;
-    font-kerning: 1em;
+    font-kerning: auto;
     line-height: 1em;
     text-transform: uppercase;
 }
@@ -507,17 +506,14 @@ a.portfolio:hover .body {
 .gallery
   {
     position: relative;
-    max-width: auto;
-    max-height: auto;
     z-index: 4;
     margin: 90vh 0 0 36%;
-    padding: 2vmin 0;
     display: flex;
     flex-direction: column;
     gap: 1rem;
     margin-top: 90vh;
     margin-left: calc(100vw/5*2);
-    padding: 2vmin 5vmin 0vmin 2vmin;
+  /*  padding: 2vmin 5vmin 0vmin 2vmin; */
     align-content: center;
     backdrop-filter:  blur(8px);
     -webkit-backdrop-filter:  blur(8px);
@@ -530,6 +526,21 @@ a.portfolio:hover .body {
   background-size: cover;
   background-position: center;
   background-image: none;
+}
+
+.piece-background-link {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.piece-background-link::before,
+.piece-background-link::after {
+    content: none;
+}
+
+.piece-background-link:hover {
+    background-color: transparent;
 }
 
 .piece:hover {
@@ -994,19 +1005,181 @@ img {
         gap: .25rem;
     }
 
+    .feed-filters {
+        display: flex;
+        flex-direction: column;
+        gap: .75rem;
+    }
+
+    .feed-filter-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .25rem;
+    }
+
+    .feed-filter-label {
+        flex-basis: 100%;
+        color: grey;
+    }
+
+    .feed-filter-heading {
+        display: flex;
+        flex-basis: 100%;
+        align-items: center;
+        gap: .75rem;
+    }
+
+    .feed-filter-heading .feed-filter-label {
+        flex-basis: auto;
+    }
+
+    .feed-tag-toggle {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: grey;
+        cursor: pointer;
+        font: inherit;
+        text-align: left;
+    }
+
+    .feed-category-mode {
+        display: flex;
+        gap: .25rem;
+    }
+
+    .feed-category-mode-option {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+        text-decoration: none;
+    }
+
+    .sort-option {
+        transition: background-color 200ms;
+    }
+
+    .feed-category-mode-option::before {
+        content: "[";
+    }
+
+    .feed-category-mode-option::after {
+        content: "]";
+    }
+
+    .sort-option:hover,
+    .sort-option[aria-current="true"],
+    .sort-option[aria-pressed="true"] {
+        color: inherit;
+        background-color: #e6ff00;
+    }
+
+    .feed-filter-option {
+        padding: .25rem .75rem;
+        border: 1px solid currentColor;
+        border-radius: 30px;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+    }
+
+    .feed-filter-option[aria-pressed="true"] {
+        background: #111;
+        color: #fff;
+    }
+
+    .feed-filter-options {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .25rem;
+    }
+
+    .feed-filter-options[hidden] {
+        display: none;
+    }
+
+    .feed-empty {
+        margin: 1rem 2vmin;
+    }
+
     .feed-list {
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
     }
+
+    .feed-list .piece {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background-repeat: no-repeat;
+    }
+
+    .feed-list .piece-has-banner::before,
+    .feed-list .piece-has-banner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .feed-list .piece-has-banner::before {
+        background-image: var(--piece-image);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        opacity: 0.35;
+        transform: scale(1.1);
+        transition: opacity 600ms ease, transform 600ms ease;
+    }
+
+    .feed-list .piece-has-banner::after {
+        background: linear-gradient(to bottom, rgba(255, 255, 255, .3) 50%, rgba(255, 255, 255, .6) 100%);
+    }
+
+    .feed-list .piece-has-banner:hover::before,
+    .feed-list .piece-has-banner:focus-within::before {
+        opacity: 1;
+        transform: scale(1);
+    }
     
     .feed-item  {
         position: relative;
+        z-index: 1;
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
         transition: background-image 0.6s ease;
         margin: 2vmin;
+        pointer-events: none;
+    }
+
+    .feed-item a,
+    .feed-item button {
+        position: relative;
+        z-index: 2;
+        pointer-events: auto;
+    }
+
+    .piece-category-filter {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+        text-align: left;
+    }
+
+    .piece-category-filter:hover {
+        text-decoration: underline;
     }
     
     .feed-sort  {
@@ -1019,6 +1192,8 @@ img {
     gap: 0.5rem;
     flex-wrap: wrap;
     margin-top: 0.5rem;
+    padding: 0;
+    list-style: none;
 }
 
 .skill, .role {
@@ -1033,6 +1208,43 @@ img {
     margin: .25rem 0;
     color: rgb(255, 255, 255);
     background-color: rgb(187, 187, 187);
+}
+
+.skill {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.skill[aria-pressed="true"] {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    margin: .5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.project-tag {
+    padding: .2rem .65rem;
+    border: 1px solid currentColor;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, .72);
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 10pt;
+    text-transform: uppercase;
+}
+
+.project-tag[aria-pressed="true"] {
+    background: #111;
+    color: #fff;
 }
     
 /* ROLES STYLING */
@@ -1215,8 +1427,6 @@ img {
     .gallery
     {
       position: relative;
-      max-width: auto;
-      max-height: auto;
       z-index: 4;
       margin: 100vh 0 0 0;
       align-content: center;

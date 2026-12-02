@@ -13,7 +13,6 @@ body{
     font-family: helvetica;
     font-style: normal;
     font-weight: bold;
-    font-variant: ;
     font-size: 10pt;
     margin: 0;
     cursor:crosshair;
@@ -45,7 +44,7 @@ h1  {
     font-style: normal;
     font-variant: inherit;
     font-size: 6.5em;
-    font-kerning: 1em;
+    font-kerning: auto;
     line-height: 1em;
     text-transform: uppercase;
 }
@@ -507,8 +506,6 @@ a.portfolio:hover .body {
 .gallery
   {
     position: relative;
-    max-width: auto;
-    max-height: auto;
     z-index: 4;
     margin: 90vh 0 0 36%;
     padding: 2vmin 0;
@@ -1215,8 +1212,6 @@ img {
     .gallery
     {
       position: relative;
-      max-width: auto;
-      max-height: auto;
       z-index: 4;
       margin: 100vh 0 0 0;
       align-content: center;
