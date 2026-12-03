@@ -1,6 +1,24 @@
 import { readdirSync } from "node:fs";
 import { basename, extname } from "node:path";
 
+function isVisibleProject(project) {
+    const data = project.data ?? project;
+    const inputPath = project.inputPath ?? data.page?.inputPath ?? "";
+    const visibility = data.projectVisibility ?? {};
+    const hiddenCategories = new Set(visibility.hiddenCategories ?? []);
+    const hiddenProjects = new Set((visibility.hiddenProjects ?? []).map((project) => project.toLowerCase()));
+    const pathSegments = inputPath.replaceAll("\\", "/").split("/").filter(Boolean);
+
+    if (!pathSegments.includes("pieces")) return true;
+
+    const projectName = basename(inputPath, extname(inputPath)).toLowerCase();
+    return !hiddenCategories.has(data.category) && !hiddenProjects.has(projectName);
+}
+
+function getVisibleProjects(collection) {
+    return collection.getFilteredByGlob("./pieces/**/*.{njk,md}").filter(isVisibleProject);
+}
+
 export default function (eleventyConfig) {
 
     const supportedBannerExtensions = new Set([".gif", ".jpeg", ".jpg", ".png", ".webp"]);
@@ -15,8 +33,12 @@ export default function (eleventyConfig) {
     // ✅ sanity log (important)
     console.log("Eleventy config loaded: passthrough enabled");
 
+    eleventyConfig.addGlobalData("eleventyComputed.permalink", () => (data) => {
+        return isVisibleProject(data) ? undefined : false;
+    });
+
     eleventyConfig.addCollection("categories", (collection) => {
-        const items = collection.getFilteredByGlob("./pieces/**/*.{njk,md}");
+        const items = getVisibleProjects(collection);
         const categories = {};
 
         for (const item of items) {
@@ -40,13 +62,14 @@ export default function (eleventyConfig) {
     });
 
     eleventyConfig.addCollection("projects", (collection) => {
-        return collection.getFilteredByGlob("./pieces/**/*.{njk,md}");
+        return getVisibleProjects(collection);
     });
 
     // Sort by date (newest first)
     eleventyConfig.addCollection("projectsByDate", (collection) => {
         return collection
             .getFilteredByGlob("./pieces/**/*.{njk,md}")
+            .filter(isVisibleProject)
             .sort((a, b) => {
                 const dateA = Date.parse(a.data.date) || 0;
                 const dateB = Date.parse(b.data.date) || 0;
@@ -58,6 +81,7 @@ export default function (eleventyConfig) {
     eleventyConfig.addCollection("projectsByTitle", (collection) => {
         return collection
             .getFilteredByGlob("./pieces/**/*.{njk,md}")
+            .filter(isVisibleProject)
             .sort((a, b) => {
                 const titleA = (a.data.title || "").toLowerCase();
                 const titleB = (b.data.title || "").toLowerCase();
@@ -69,6 +93,7 @@ export default function (eleventyConfig) {
     eleventyConfig.addCollection("projectsByCategory", (collection) => {
         return collection
             .getFilteredByGlob("./pieces/**/*.{njk,md}")
+            .filter(isVisibleProject)
             .sort((a, b) => {
                 const catA = (a.data.category || "").toLowerCase();
                 const catB = (b.data.category || "").toLowerCase();

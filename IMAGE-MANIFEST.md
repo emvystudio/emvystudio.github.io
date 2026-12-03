@@ -1,3 +1,7 @@
+---
+permalink: false
+---
+
 # Image matching manifest
 
 ## Matched assets

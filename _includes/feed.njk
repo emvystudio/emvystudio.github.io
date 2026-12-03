@@ -1,10 +1,5 @@
 
 <div class="gallery" id="gallery">
-<nav>
-          <a href="#gallery" data-filter-reset-link>
-           PORTFOLIO
-          </a>
-</nav>    
     <section class="feed">
       {% set sort = eleventy.query.sort or "date" %}
       {% if sort == "title" %}
@@ -18,16 +13,9 @@
     
       {# TOP BAR #}
       <div class="feed-header">
-        <div class="feed-modes">
-            <nav class="feed-sort">
-                <span style="color:grey">sort</span>
-                <a href="?sort=date" data-sort="date" class="sort-option {% if sort == 'date' %}active{% endif %}" aria-current="{% if sort == 'date' %}true{% else %}false{% endif %}">Date</a>
-                <a href="?sort=title" data-sort="title" class="sort-option {% if sort == 'title' %}active{% endif %}" aria-current="{% if sort == 'title' %}true{% else %}false{% endif %}">A–Z</a>
-                <a href="?sort=category" data-sort="category" class="sort-option {% if sort == 'category' %}active{% endif %}" aria-current="{% if sort == 'category' %}true{% else %}false{% endif %}">Category</a>
-            </nav>
-            
+        <div class="feed-portfolio">
+          <a href="#gallery" data-filter-reset-link>PORTFOLIO</a>
         </div>
-
         <div class="feed-count" aria-live="polite">
           <span data-feed-visible-count>{{ collections.projects | length }}</span>
           / {{ collections.projects | length }} projects
@@ -40,32 +28,45 @@
       <div class="feed-filter-group" role="group" aria-label="Filter by category">
         <div class="feed-filter-heading">
           <span class="feed-filter-label">Category</span>
+        </div>
+        <div class="feed-filter-options">
           <div class="feed-category-mode" role="group" aria-label="Category selection mode">
-            <button type="button" class="feed-category-mode-option sort-option" data-category-mode="and" aria-pressed="true">And</button>
-            <button type="button" class="feed-category-mode-option sort-option" data-category-mode="or" aria-pressed="false">Or</button>
+            <button type="button" class="feed-category-mode-option sort-option" data-category-mode="and" aria-pressed="true">and</button>
+            <button type="button" class="feed-category-mode-option sort-option" data-category-mode="or" aria-pressed="false">or</button>
           </div>
-        </div>
-        <button type="button" class="feed-filter-option" data-filter-group="category" data-filter-value="" aria-pressed="true">All categories</button>
-        {% for category, data in collections.categories %}
-          <button type="button" class="feed-filter-option" data-filter-group="category" data-filter-value="{{ category | slug }}" aria-pressed="false">{{ category }}</button>
-        {% endfor %}
-      </div>
-      <div class="feed-filter-group" role="group" aria-label="Filter by tag">
-        <div class="feed-filter-heading">
-          <button type="button" class="feed-filter-label feed-tag-toggle" data-tag-toggle aria-expanded="false" aria-controls="feed-tag-options">
-            <span data-tag-toggle-indicator aria-hidden="true">+</span> Tag
-          </button>
-        </div>
-        <div class="feed-filter-options" id="feed-tag-options" hidden>
-          <div class="feed-category-mode" role="group" aria-label="Tag selection mode">
-            <button type="button" class="feed-category-mode-option sort-option" data-tag-mode="and" aria-pressed="true">And</button>
-            <button type="button" class="feed-category-mode-option sort-option" data-tag-mode="or" aria-pressed="false">Or</button>
-          </div>
-          <button type="button" class="feed-filter-option" data-filter-group="tag" data-filter-value="" aria-pressed="true">All tags</button>
-          {% for tag in collections | allTags %}
-            <button type="button" class="feed-filter-option" data-filter-group="tag" data-filter-value="{{ tag | slug }}" aria-pressed="false">{{ tag }}</button>
+          {% for category, data in collections.categories %}
+            <button type="button" class="feed-filter-option" data-filter-group="category" data-filter-value="{{ category | slug }}" aria-pressed="false">{{ category }}</button>
           {% endfor %}
         </div>
+      </div>
+      <div class="feed-filter-group feed-tag-group" role="group" aria-label="Filter by tag" data-expanded="false">
+        <div class="feed-filter-heading">
+          <button type="button" class="feed-filter-label feed-tag-toggle" data-tag-toggle aria-expanded="false" aria-controls="feed-tag-options">
+            <span class="feed-tag-toggle-indicator" data-tag-toggle-indicator aria-hidden="true">+</span>
+            <span>Tag</span>
+          </button>
+        </div>
+        <div class="feed-tag-options" id="feed-tag-options" aria-hidden="true" inert>
+          <div class="feed-tag-options-inner">
+            <div class="feed-category-mode" role="group" aria-label="Tag selection mode">
+              <button type="button" class="feed-category-mode-option sort-option" data-tag-mode="and" aria-pressed="true">and</button>
+              <button type="button" class="feed-category-mode-option sort-option" data-tag-mode="or" aria-pressed="false">or</button>
+            </div>
+            {% for tag in collections | allTags %}
+              <button type="button" class="feed-filter-option" data-filter-group="tag" data-filter-value="{{ tag | slug }}" aria-pressed="false">{{ tag }}</button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="feed-filter-group feed-sort-group" role="group" aria-label="Sort projects" tabindex="0">
+        <div class="feed-filter-heading">
+          <span class="feed-filter-label">sort</span>
+        </div>
+        <nav class="feed-sort" aria-label="Sort projects">
+          <a href="?sort=date" data-sort="date" class="sort-option {% if sort == 'date' %}active{% endif %}" aria-current="{% if sort == 'date' %}true{% else %}false{% endif %}">Date</a>
+          <a href="?sort=title" data-sort="title" class="sort-option {% if sort == 'title' %}active{% endif %}" aria-current="{% if sort == 'title' %}true{% else %}false{% endif %}">A–Z</a>
+          <a href="?sort=category" data-sort="category" class="sort-option {% if sort == 'category' %}active{% endif %}" aria-current="{% if sort == 'category' %}true{% else %}false{% endif %}">Category</a>
+        </nav>
       </div>
     </div>
       <p class="feed-empty" hidden>

@@ -99,6 +99,19 @@ if (feedList && filterButtons.length) {
     };
     let selectedSkill = typeof savedFilters.skill === "string" && availableSkills.has(savedFilters.skill) ? savedFilters.skill : "";
 
+    if (tagToggle && tagOptions) {
+        tagToggle.addEventListener("click", () => {
+            const expanded = tagToggle.getAttribute("aria-expanded") !== "true";
+            const tagGroup = tagToggle.closest(".feed-tag-group");
+
+            tagToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+            tagOptions.setAttribute("aria-hidden", expanded ? "false" : "true");
+            tagOptions.inert = !expanded;
+            if (tagGroup) tagGroup.dataset.expanded = expanded ? "true" : "false";
+            if (tagToggleIndicator) tagToggleIndicator.textContent = expanded ? "−" : "+";
+        });
+    }
+
     const applyFilters = () => {
         const projectsInSelectedCategories = projects.filter((project) =>
             selectedFilters.category.size === 0 || selectedFilters.category.has(project.dataset.category)
@@ -127,10 +140,9 @@ if (feedList && filterButtons.length) {
 
         allFilterButtons.forEach((button) => {
             const selected = selectedFilters[button.dataset.filterGroup];
-            const isAll = button.dataset.filterValue === "";
-            const isPressed = isAll ? selected.size === 0 : selected.has(button.dataset.filterValue);
+            const isPressed = selected.has(button.dataset.filterValue);
 
-            if (button.dataset.filterGroup === "tag" && !isAll) {
+            if (button.dataset.filterGroup === "tag") {
                 button.hidden = !availableTags.has(button.dataset.filterValue);
             }
 
@@ -173,9 +185,7 @@ if (feedList && filterButtons.length) {
             const selected = selectedFilters[button.dataset.filterGroup];
             const value = button.dataset.filterValue;
 
-            if (!value) {
-                selected.clear();
-            } else if (button.dataset.filterGroup === "category" && categoryMode === "or") {
+            if (button.dataset.filterGroup === "category" && categoryMode === "or") {
                 if (selected.has(value)) {
                     selected.clear();
                 } else {
@@ -237,15 +247,6 @@ if (feedList && filterButtons.length) {
         });
     });
 
-    if (tagToggle && tagOptions) {
-        tagToggle.addEventListener("click", () => {
-            const expanded = tagToggle.getAttribute("aria-expanded") !== "true";
-            tagToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
-            tagOptions.hidden = !expanded;
-            if (tagToggleIndicator) tagToggleIndicator.textContent = expanded ? "-" : "+";
-        });
-    }
-
     const resetFilters = () => {
         selectedFilters.category.clear();
         selectedFilters.tag.clear();
@@ -255,7 +256,7 @@ if (feedList && filterButtons.length) {
 
     if (filterResetLink) {
         filterResetLink.addEventListener("click", (event) => {
-            if (selectedFilters.category.size || selectedFilters.tag.size) {
+            if (selectedFilters.category.size || selectedFilters.tag.size || selectedSkill) {
                 event.preventDefault();
                 resetFilters();
             }

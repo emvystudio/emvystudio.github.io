@@ -87,6 +87,12 @@ npx @11ty/eleventy
 ├─ RECOVERY.md
 ```
 
+## 👁️ Project Visibility
+
+Use `_data/projectVisibility.json` to temporarily hide projects without moving or deleting their source files. `hiddenCategories` contains exact category names, and `hiddenProjects` contains project filename stems without extensions (for example, `cgc`). Hidden projects are omitted from the feed, filter options, and generated project pages; remove an entry from the list to make it visible again.
+
+The current configuration hides the `Client Work` category.
+
 ---
 
 ## 🧠 Key Rules (Read This Twice)
