@@ -1,0 +1,114 @@
+<h1>Emvy Studio — Eleventy Portfolio</h1>
+<p>This repository contains the <strong>source code</strong> for the Emvy Studio portfolio site, built with <strong>Eleventy (11ty)</strong> and deployed automatically via <strong>GitHub Actions</strong>.</p>
+<hr>
+<h2>🧭 Branch Strategy (Very Important)</h2>
+<h3><code>11ty-restructure</code> — SOURCE OF TRUTH ✅</h3>
+<ul>
+<li>All development happens here</li>
+<li>This is the branch you edit, commit, and push</li>
+<li>GitHub Actions builds this branch</li>
+<li>The live site is generated from this branch</li>
+</ul>
+<h3><code>main</code> — DEPLOY TARGET / LEGACY ⚠️</h3>
+<ul>
+<li>Do <strong>not</strong> manually edit</li>
+<li>Do <strong>not</strong> merge into unless intentionally resetting history</li>
+<li>Used only as a deployment target in the past</li>
+<li>Considered legacy / frozen</li>
+</ul>
+<h3><code>gh-pages</code></h3>
+<ul>
+<li>Auto-managed by GitHub Pages</li>
+<li>Never touch manually</li>
+</ul>
+<hr>
+<h2>🚀 Deployment Workflow (How the site goes live)</h2>
+<ol>
+<li>You commit and push to <code>11ty-restructure</code></li>
+<li>GitHub Actions runs:
+<ul>
+<li>installs dependencies</li>
+<li>builds Eleventy</li>
+<li>outputs static files to <code>_site</code></li>
+</ul>
+</li>
+<li>The built site is deployed automatically</li>
+<li>The site updates live</li>
+</ol>
+<p>You <strong>do not</strong> need to:</p>
+<ul>
+<li>merge into <code>main</code></li>
+<li>run any deploy commands locally</li>
+<li>touch <code>_site</code> manually</li>
+</ul>
+<hr>
+<h2>🛠 Local Development Setup</h2>
+<h3>Requirements</h3>
+<ul>
+<li>Node.js 18+ (20 recommended)</li>
+<li>npm</li>
+<li>Git</li>
+</ul>
+<h3>First-time setup</h3>
+<pre><code class="language-bash">git clone git@github.com:emvystudio/emvystudio.github.io.git
+cd emvystudio.github.io
+git checkout 11ty-restructure
+npm install
+</code></pre>
+<h3>Run local dev server</h3>
+<pre><code class="language-bash">npm start
+</code></pre>
+<p>This runs Eleventy in watch/serve mode.</p>
+<h3>One-off production build (local)</h3>
+<pre><code class="language-bash">rm -rf _site
+npm ci
+npx @11ty/eleventy
+</code></pre>
+<hr>
+<h2>📁 Project Structure</h2>
+<pre><code>/
+├─ pieces/              # Project entries (content)
+├─ _includes/           # Layouts, templates, partials
+├─ _data/               # Global data + registries
+├─ assets/              # Source CSS, JS, images
+├─ _site/               # Build output (DO NOT EDIT)
+├─ .github/workflows/   # GitHub Actions
+├─ .eleventy.js
+├─ README.md
+├─ RECOVERY.md
+</code></pre>
+<h2>👁️ Project Visibility</h2>
+<p>Use <code>_data/projectVisibility.json</code> to temporarily hide projects without moving or deleting their source files. <code>hiddenCategories</code> contains exact category names, and <code>hiddenProjects</code> contains project filename stems without extensions (for example, <code>cgc</code>). Hidden projects are omitted from the feed, filter options, and generated project pages; remove an entry from the list to make it visible again.</p>
+<p>The current configuration hides the <code>Client Work</code> category.</p>
+<hr>
+<h2>🧠 Key Rules (Read This Twice)</h2>
+<ul>
+<li>Never edit <code>_site/</code></li>
+<li>Never merge blindly</li>
+<li>Always check your branch before working:<pre><code class="language-bash">git branch --show-current
+</code></pre>
+</li>
+<li>If something feels wrong, stop and check <code>RECOVERY.md</code></li>
+</ul>
+<hr>
+<h2>🧪 Useful Commands</h2>
+<pre><code class="language-bash">git status
+git log --oneline --decorate
+git diff
+</code></pre>
+<hr>
+<h2>🆘 When Things Break</h2>
+<p>➡️ <strong>Read <code>RECOVERY.md</code> first.</strong><br>
+It contains the exact steps to restore a known-good state safely.</p>
+<hr>
+<h2>📝 Notes</h2>
+<p>This repo intentionally separates:</p>
+<ul>
+<li><strong>source content</strong></li>
+<li><strong>generated output</strong></li>
+<li><strong>deployment logic</strong></li>
+</ul>
+<p>This keeps the site stable and recoverable.</p>
+<p>Future changes should preserve this structure.</p>
+<hr>
+<p><em>Last updated: 2026</em></p>

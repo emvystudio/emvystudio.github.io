@@ -1,0 +1,78 @@
+<h1>Requirements</h1>
+<h3>Goal</h3>
+<p>Resume development on the existing Eleventy portfolio, first establishing a safe local preview and then addressing the known unfinished or broken areas from the smallest fixes to the largest feature.</p>
+<h3>Ordered task list</h3>
+<ol>
+<li><strong>Fix nested-page asset URLs</strong> — update shared head links so CSS and other root assets load from <code>/about/</code> and project detail routes as well as <code>/</code>.</li>
+<li><strong>Repair broken project image references</strong> — reconcile legacy paths in project pages such as <code>Pieces/pileup.njk</code> with the actual <code>images/</code> and <code>content/</code> assets; do not invent replacement artwork.</li>
+<li><strong>Restore registry-driven role rendering</strong> — reconcile <code>_includes/header.njk</code> and <code>_includes/roles.njk</code> so the role registry is rendered dynamically without discarding the current local edits.</li>
+<li><strong>Make feed sorting work</strong> — align the sort controls in <code>index.njk</code>/<code>_includes/feed.njk</code> with actual client-side behavior instead of relying on query parameters alone.</li>
+<li><strong>Stabilize the Pacity draft</strong> — make <code>Pieces/pacity.njk</code> use the metadata conventions and page structure of completed entries such as <code>Pieces/sproots.njk</code> and <code>Pieces/pileup.njk</code>; supply final copy/art separately rather than fabricating it.</li>
+<li><strong>Implement client-side category/tag filtering</strong> — make the existing feed controls filter project cards in place, avoiding links to tag pages that are not generated.</li>
+</ol>
+<h3>Local preview walkthrough</h3>
+<p>The repository already has dependencies installed, <code>package.json</code> defines an Eleventy <code>start</code> script, and <code>.eleventy.js</code> normally outputs to <code>_site/</code>. Because <code>_site/</code> already contains local changes, start the server with an output override from the project root:</p>
+<pre><code class="language-bash">npm start -- --output=/tmp/emvystudio-preview
+</code></pre>
+<p>Then open <code>http://localhost:8080/</code> in a browser. Save a source file and refresh to confirm the watched rebuild appears. Stop the server with <code>Ctrl+C</code>. This keeps generated output out of the modified, tracked <code>_site/</code> directory. Do not run <code>rm -rf _site</code>, <code>git reset --hard</code>, or <code>npm ci</code> as part of this startup; none is needed to preview with the existing install.</p>
+<p>If the build reports a template error, capture the first error and address that source issue before continuing; do not work around it by deleting generated files or resetting the working tree.</p>
+<h1>Technical Design</h1>
+<h3>Current implementation</h3>
+<ul>
+<li>The site is Eleventy 3 with Nunjucks templates. <code>package.json</code> provides <code>npm start</code> (<code>npx @11ty/eleventy --serve</code>) and <code>npm run build</code>; <code>.eleventy.js</code> configures <code>_site/</code> as output and defines project/category collections and role/tag filters.</li>
+<li>Shared page assets are referenced through <code>_includes/head.njk</code>. The home feed is assembled from <code>index.njk</code> and <code>_includes/feed.njk</code>; browser scripts live in <code>assets/js/script.js</code>.</li>
+<li><code>_includes/roles.njk</code> exists, but current local edits reportedly disable its include and hard-code a reduced role list. The worktree also has staged/unstaged changes and modified generated output; preserve these while implementing.</li>
+<li><code>Pieces/pacity.njk</code> is an incomplete draft with metadata casing that differs from the lowercase fields consumed by <code>.eleventy.js</code>; completed project entries such as <code>Pieces/sproots.njk</code> and <code>Pieces/pileup.njk</code> are the local format references.</li>
+</ul>
+<h3>Key decisions</h3>
+<ul>
+<li>Use Eleventy’s <code>--output</code> CLI override for local preview, targeting <code>/tmp/emvystudio-preview</code>; do not run the default-output build while <code>_site/</code> has edits to preserve.</li>
+<li>Implement category/tag browsing as client-side filtering of the existing feed, as selected. Keep card data and filter controls in the current Eleventy-rendered page, and implement filter interactions in the existing browser script rather than creating static tag routes.</li>
+<li>Reconcile existing working-tree changes before editing shared role/feed files; do not replace them with a clean checkout or reset.</li>
+</ul>
+<h3>Proposed changes</h3>
+<p>Address resource paths and broken image references first, then recover registry-driven rendering and working sort controls. Normalize and complete Pacity’s template structure without inventing project-specific prose or images. Finally connect category/tag controls to feed-card filtering and verify empty-result and reset behavior.</p>
+<h1>Testing</h1>
+<h3>Validation approach</h3>
+<ul>
+<li>Start Eleventy with <code>npm start -- --output=/tmp/emvystudio-preview</code> and verify the site serves at <code>http://localhost:8080/</code> without rewriting <code>_site/</code>.</li>
+<li>Check the home page, <code>/about/</code>, and representative project-detail pages for loaded CSS and images.</li>
+<li>Verify role output follows the role registry, feed sorting changes card order, and category/tag selections filter cards in place with a usable empty state and reset.</li>
+<li>Run a production-style build with a temporary output directory; <code>npm test</code> is currently a placeholder that exits with failure, so it is not a meaningful test suite yet.</li>
+</ul>
+<h1>Delivery Steps</h1>
+<h3>Step 1: Start an isolated local preview</h3>
+<p>The site serves locally while generated files are written outside the modified <code>_site/</code> directory.</p>
+<ul>
+<li>From the project root, run <code>npm start -- --output=/tmp/emvystudio-preview</code> using the already installed dependencies.</li>
+<li>Open <code>http://localhost:8080/</code> and confirm the page loads; stop the server with <code>Ctrl+C</code>.</li>
+<li>If Eleventy reports a build error, retain the first error for diagnosis and do not clean or reset the repository.</li>
+</ul>
+<h3>Step 2: Repair shared assets and project media</h3>
+<p>Nested pages load their styles and project pages no longer reference missing legacy image locations.</p>
+<ul>
+<li>Update the shared asset references in <code>_includes/head.njk</code> to resolve from nested routes.</li>
+<li>Inspect affected project image references, including <code>Pieces/pileup.njk</code>, and map them to assets that actually exist.</li>
+<li>Verify the home, about, and representative project pages using a temporary Eleventy output directory.</li>
+</ul>
+<h3>Step 3: Restore data-driven roles and stabilize Pacity</h3>
+<p>Role rendering uses the existing registry pattern, and the Pacity draft has valid project metadata and template structure.</p>
+<ul>
+<li>Reconcile <code>_includes/header.njk</code> and <code>_includes/roles.njk</code> with the existing role data and preserve unrelated working-tree edits.</li>
+<li>Align <code>Pieces/pacity.njk</code> field names and structure with completed project entries such as <code>Pieces/sproots.njk</code> and <code>Pieces/pileup.njk</code>.</li>
+<li>Leave final project copy and artwork for the owner to supply; verify the page builds once the draft structure is valid.</li>
+</ul>
+<h3>Step 4: Make feed sorting functional</h3>
+<p>Each existing feed sort control changes the displayed project-card order consistently.</p>
+<ul>
+<li>Align sort-control state and markup in <code>index.njk</code> and <code>_includes/feed.njk</code> with the available project data.</li>
+<li>Implement the selected sort behavior in <code>assets/js/script.js</code> rather than depending only on static output and query strings.</li>
+<li>Verify each sort option changes order and the active control reflects the selected mode.</li>
+</ul>
+<h3>Step 5: Add client-side category and tag filtering</h3>
+<p>Visitors can filter the existing project feed by category or tag without navigating to nonexistent tag pages.</p>
+<ul>
+<li>Update <code>index.njk</code> and <code>_includes/feed.njk</code> to expose filter values on project cards and render accessible filter controls.</li>
+<li>Extend <code>assets/js/script.js</code> to apply category/tag selections, combine active filters predictably, and restore all cards when filters are cleared.</li>
+<li>Verify matching results, no-match state, reset behavior, and keyboard-operable controls in the local preview.</li>
+</ul>

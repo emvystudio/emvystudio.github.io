@@ -1,0 +1,64 @@
+<h1>Image matching manifest</h1>
+<h2>Matched assets</h2>
+<p>These names are normalized to the corresponding project filename, and the project's <code>heroImage</code> now points to the available asset where applicable.</p>
+<table>
+<thead>
+<tr>
+<th>Project file</th>
+<th>Image file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pieces/emvystudio.njk</code></td>
+<td><code>images/emvystudio-greyhoodie.jpg</code></td>
+</tr>
+<tr>
+<td><code>pieces/gilbertre.njk</code></td>
+<td><code>images/gilbertre.png</code></td>
+</tr>
+<tr>
+<td><code>pieces/ld-ogre.njk</code></td>
+<td><code>images/ld-ogre-thumbnail.png</code></td>
+</tr>
+<tr>
+<td><code>pieces/ld-pillars.njk</code></td>
+<td><code>images/ld-pillars-1.png</code></td>
+</tr>
+<tr>
+<td><code>pieces/scopic.njk</code></td>
+<td><code>images/scopic.png</code></td>
+</tr>
+<tr>
+<td><code>pieces/tzn-001.njk</code></td>
+<td><code>images/tzn-001-cd-case.jpg</code></td>
+</tr>
+<tr>
+<td><code>pieces/ui-halo.njk</code></td>
+<td><code>images/ui-halo-thumb.png</code></td>
+</tr>
+<tr>
+<td><code>pieces/ui-receiver.njk</code></td>
+<td><code>images/ui-receiver-1.png</code></td>
+</tr>
+<tr>
+<td><code>pieces/ui-xbox.njk</code></td>
+<td><code>images/ui-xbox-1.png</code></td>
+</tr>
+<tr>
+<td><code>pieces/verisimilis.njk</code></td>
+<td><code>images/verisimilis.png</code></td>
+</tr>
+</tbody>
+</table>
+<p>The existing <code>images/pileup1.png</code> and <code>images/sproots1.png</code> also match <code>pieces/pileup.njk</code> and <code>pieces/sproots.njk</code>.</p>
+<h2>Needs confirmation</h2>
+<ul>
+<li><code>images/r0003302.jpeg</code>, <code>images/r0003333.jpeg</code>, and <code>images/r0003361.jpeg</code> show embroidered apparel with related purple-and-green artwork. They may belong to <code>pieces/tzn-001.njk</code> (SH!VA), but I have not assigned the first two as project art without confirmation. <code>r0003361.jpeg</code> remains the site's Open Graph image.</li>
+<li><code>images/untitled.png</code> is a green graphic reading “untitled” and has no clear matching project file; it remains unassigned.</li>
+<li>No matching image was found for Cemetery. The legacy <code>.cemetery</code> CSS rule still refers to a missing asset under <code>content/images/portfolio/</code> and was left untouched rather than inventing a replacement.</li>
+</ul>
+<h2>Project entries still using placeholder hero paths</h2>
+<p>No matching image was confidently identified for <code>hcn-001.njk</code>, <code>bumbum.njk</code>, <code>burnerphonegoods.njk</code>, <code>c7.njk</code>, <code>cgc.njk</code>, <code>cpg.njk</code>, <code>hellore.njk</code>, <code>itti.njk</code>, <code>ld-cemetery.njk</code>, <code>locksmith.njk</code>, <code>pacity.njk</code>, <code>revue.njk</code>, or <code>teambook.njk</code>.</p>
+<h2>URL note</h2>
+<p>Changing <code>Pieces/</code> and mixed-case project filenames to lowercase changes generated project URLs to <code>/pieces/&lt;lowercase-name&gt;/</code>. Eleventy-generated internal links follow the new URLs; old externally shared mixed-case URLs may need redirects if they must remain valid.</p>
