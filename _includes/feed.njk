@@ -35,7 +35,7 @@
             <button type="button" class="feed-category-mode-option sort-option" data-category-mode="or" aria-pressed="false">or</button>
           </div>
           {% for category, data in collections.categories %}
-            <button type="button" class="feed-filter-option" data-filter-group="category" data-filter-value="{{ category | slug }}" aria-pressed="false">{{ category }}</button>
+            <button type="button" class="filter-pill filter-pill--category feed-filter-option" data-filter-group="category" data-filter-value="{{ category | slug }}" aria-pressed="false">{{ category }}</button>
           {% endfor %}
         </div>
       </div>
@@ -54,7 +54,7 @@
             </div>
             {% for skill in collections.projects | allSkills %}
               {% set meta = skillRegistry[skill.key] %}
-              <button type="button" class="feed-filter-option" data-filter-group="skill" data-filter-value="{{ skill.key }}" aria-pressed="false">{{ meta.label if meta else skill.label }}</button>
+              <button type="button" class="filter-pill filter-pill--skill feed-filter-option" data-filter-group="skill" data-filter-value="{{ skill.key }}" aria-pressed="false"{% if meta %} style="--filter-pill-background: {{ meta.bg }}; --filter-pill-color: {{ meta.color }};"{% endif %}>{{ meta.label if meta else skill.label }}</button>
             {% endfor %}
           </div>
         </div>
@@ -73,14 +73,14 @@
               <button type="button" class="feed-category-mode-option sort-option" data-tag-mode="or" aria-pressed="false">or</button>
             </div>
             {% for tag in collections | allTags %}
-              <button type="button" class="feed-filter-option" data-filter-group="tag" data-filter-value="{{ tag | slug }}" aria-pressed="false">{{ tag }}</button>
+              <button type="button" class="filter-pill filter-pill--tag feed-filter-option" data-filter-group="tag" data-filter-value="{{ tag | slug }}" aria-pressed="false">{{ tag }}</button>
             {% endfor %}
           </div>
         </div>
       </div> --!>
       <div class="feed-filter-group feed-sort-group" role="group" aria-label="Sort projects" tabindex="0">
         <div class="feed-filter-heading">
-          <span class="feed-filter-label">sort</span>
+          <span class="feed-filter-label">Sort</span>
         </div>
         <nav class="feed-sort" aria-label="Sort projects">
           <a href="?sort=date" data-sort="date" class="sort-option {% if sort == 'date' %}active{% endif %}" aria-current="{% if sort == 'date' %}true{% else %}false{% endif %}">Date</a>
@@ -100,7 +100,7 @@
         <div class="piece{% if banner %} piece-has-banner{% endif %}" data-title="{{ project.data.title | escape }}" data-category="{{ project.data.category | slug }}" data-date="{{ project.data.date | escape }}" data-tags="{% for tag in project.data.tags or [] %}{{ tag | slug }}{% if not loop.last %},{% endif %}{% endfor %}" data-skills="{% for skill in project.data.skills or [] %}{{ skill | normalizeSkill }}{% if not loop.last %},{% endif %}{% endfor %}"{% if banner %} style="--piece-image: url('{{ banner | escape }}');"{% endif %}>
             <a class="piece-background-link" href="{{ project.url }}" aria-label="View project: {{ project.data.title | escape }}"></a>
             <article class="feed-item">
-              <h3><button type="button" class="piece-filter piece-category-filter" data-filter-group="category" data-filter-value="{{ project.data.category | slug }}">{{ project.data.category }}</button></h3>
+              <h3><button type="button" class="filter-pill filter-pill--category piece-filter piece-category-filter" data-filter-group="category" data-filter-value="{{ project.data.category | slug }}" aria-pressed="false">{{ project.data.category }}</button></h3>
               <a class="piece-title-link" href="{{ project.url }}">
                 <h2>{{ project.data.title }}</h2>
               </a>
@@ -111,7 +111,7 @@
                       {% set meta = skillRegistry[key] %}
                     
                       <li>
-                        <button type="button" class="skill" data-skill-filter="{{ key }}" aria-pressed="false"{% if meta %} style="background: {{ meta.bg }}; color: {{ meta.color }};"{% endif %}>
+                        <button type="button" class="filter-pill filter-pill--skill skill" data-skill-filter="{{ key }}" aria-pressed="false"{% if meta %} style="--filter-pill-background: {{ meta.bg }}; --filter-pill-color: {{ meta.color }};"{% endif %}>
                           {{ meta.label if meta else rawSkill }}
                         </button>
                       </li>
@@ -121,7 +121,7 @@
                 {% if project.data.tags and project.data.tags | length %}
                   <ul class="project-tags" aria-label="Project tags">
                     {% for tag in project.data.tags %}
-                      <li><button type="button" class="piece-filter project-tag" data-filter-group="tag" data-filter-value="{{ tag | slug }}">{{ tag }}</button></li>
+                      <li><button type="button" class="filter-pill filter-pill--tag piece-filter project-tag" data-filter-group="tag" data-filter-value="{{ tag | slug }}" aria-pressed="false">{{ tag }}</button></li>
                     {% endfor %}
                   </ul>
                 {% endif %}

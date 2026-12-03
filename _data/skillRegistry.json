@@ -114,20 +114,10 @@
     "color": "#FFFFFF",
     "label": "Strategy"
   },
-  "ui": {
+  "ui-ux": {
     "bg": "#EC407A",
     "color": "#FFFFFF",
-    "label": "UI"
-  },
-  "ui-design": {
-    "bg": "#F06292",
-    "color": "#000000",
-    "label": "UI Design"
-  },
-  "ux-design": {
-    "bg": "#F18555",
-    "color": "#000000",
-    "label": "UX Design"
+    "label": "UI/UX"
   },
   "web-design": {
     "bg": "#1976D2",
