@@ -1,6 +1,17 @@
 import { readdirSync } from "node:fs";
 import { basename, extname } from "node:path";
 
+function normalizeSkill(skill) {
+    if (!skill || typeof skill !== "string") return "";
+
+    return skill
+        .toLowerCase()
+        .replace(/#/g, "sharp")
+        .replace(/\+/g, "plus")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+}
+
 function isVisibleProject(project) {
     const data = project.data ?? project;
     const inputPath = project.inputPath ?? data.page?.inputPath ?? "";
@@ -147,15 +158,23 @@ export default function (eleventyConfig) {
         return [...set];
     });
     
-    eleventyConfig.addFilter("normalizeSkill", (skill) => {
-        if (!skill || typeof skill !== "string") return "";
+    eleventyConfig.addFilter("normalizeSkill", normalizeSkill);
 
-        return skill
-            .toLowerCase()
-            .replace(/#/g, "sharp")
-            .replace(/\+/g, "plus")
-            .replace(/[^a-z0-9]+/g, "-")
-            .replace(/(^-|-$)/g, "");
+    eleventyConfig.addFilter("allSkills", (projects) => {
+        if (!Array.isArray(projects)) return [];
+
+        const skills = new Map();
+
+        projects.forEach((project) => {
+            if (!Array.isArray(project.data?.skills)) return;
+
+            project.data.skills.forEach((skill) => {
+                const key = normalizeSkill(skill);
+                if (key && !skills.has(key)) skills.set(key, { key, label: skill });
+            });
+        });
+
+        return [...skills.values()].sort((a, b) => a.label.localeCompare(b.label));
     });
 
     eleventyConfig.addFilter("normalizeRole", (role) => {

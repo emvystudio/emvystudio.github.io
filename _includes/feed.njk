@@ -23,7 +23,7 @@
         
       </div>
     
-      {# CATEGORY AND TAG FILTERS #}
+      {# CATEGORY, SKILL, AND TAG FILTERS #}
     <div class="feed-filters" aria-label="Filter projects">
       <div class="feed-filter-group" role="group" aria-label="Filter by category">
         <div class="feed-filter-heading">
@@ -39,7 +39,27 @@
           {% endfor %}
         </div>
       </div>
-      <div class="feed-filter-group feed-tag-group" role="group" aria-label="Filter by tag" data-expanded="false">
+      <div class="feed-filter-group feed-skill-group" role="group" aria-label="Filter by skill" data-expanded="false">
+        <div class="feed-filter-heading">
+          <button type="button" class="feed-filter-label feed-skill-toggle" data-skill-toggle aria-expanded="false" aria-controls="feed-skill-options">
+            <span class="feed-skill-toggle-indicator" data-skill-toggle-indicator aria-hidden="true">+</span>
+            <span>Skills</span>
+          </button>
+        </div>
+        <div class="feed-skill-options" id="feed-skill-options" aria-hidden="true" inert>
+          <div class="feed-skill-options-inner">
+            <div class="feed-category-mode" role="group" aria-label="Skill selection mode">
+              <button type="button" class="feed-category-mode-option sort-option" data-skill-mode="and" aria-pressed="true">and</button>
+              <button type="button" class="feed-category-mode-option sort-option" data-skill-mode="or" aria-pressed="false">or</button>
+            </div>
+            {% for skill in collections.projects | allSkills %}
+              {% set meta = skillRegistry[skill.key] %}
+              <button type="button" class="feed-filter-option" data-filter-group="skill" data-filter-value="{{ skill.key }}" aria-pressed="false">{{ meta.label if meta else skill.label }}</button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+<!--      <div class="feed-filter-group feed-tag-group" role="group" aria-label="Filter by tag" data-expanded="false">
         <div class="feed-filter-heading">
           <button type="button" class="feed-filter-label feed-tag-toggle" data-tag-toggle aria-expanded="false" aria-controls="feed-tag-options">
             <span class="feed-tag-toggle-indicator" data-tag-toggle-indicator aria-hidden="true">+</span>
@@ -57,7 +77,7 @@
             {% endfor %}
           </div>
         </div>
-      </div>
+      </div> --!>
       <div class="feed-filter-group feed-sort-group" role="group" aria-label="Sort projects" tabindex="0">
         <div class="feed-filter-heading">
           <span class="feed-filter-label">sort</span>

@@ -848,9 +848,6 @@ img {
   color: #888888;
 }
 
-.button  {
-}
-
 
 .content {
   padding: 0 18px;
@@ -1054,6 +1051,19 @@ img {
         text-align: left;
     }
 
+    .feed-skill-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: grey;
+        cursor: pointer;
+        font: inherit;
+        text-align: left;
+    }
+
     .feed-category-mode {
         display: flex;
         gap: .25rem;
@@ -1089,7 +1099,7 @@ img {
     }
 
     .feed-filter-option {
-        padding: .25rem .75rem;
+        padding: .4rem .75rem .25rem .75rem;
         border: 1px solid currentColor;
         border-radius: 30px;
         background: transparent;
@@ -1121,7 +1131,8 @@ img {
         display: none;
     }
 
-    .feed-tag-options {
+    .feed-tag-options,
+    .feed-skill-options {
         display: grid;
         grid-template-rows: 0fr;
         flex-basis: 100%;
@@ -1132,7 +1143,8 @@ img {
         transition: grid-template-rows 220ms ease, opacity 180ms ease, transform 220ms ease, visibility 0s linear 220ms;
     }
 
-    .feed-tag-options-inner {
+    .feed-tag-options-inner,
+    .feed-skill-options-inner {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -1142,6 +1154,15 @@ img {
     }
 
     .feed-tag-group[data-expanded="true"] .feed-tag-options {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+        pointer-events: auto;
+        transition-delay: 0s;
+    }
+
+    .feed-skill-group[data-expanded="true"] .feed-skill-options {
         grid-template-rows: 1fr;
         opacity: 1;
         transform: translateY(0);
@@ -1300,10 +1321,10 @@ img {
     text-align: center;
     text-transform: uppercase;
     font-size: 10pt;
-    font-weight: normal;
+    font-weight: bold;
     /*   text-shadow: rgba(0, 0, 0, 0.3) 0px 0px 10px; */
     border-radius: 30px;
-    padding: .25rem .75rem;
+    padding: .4rem .75rem .25rem .75rem;
     margin: .25rem 0;
     color: rgb(255, 255, 255);
     background-color: rgb(187, 187, 187);
@@ -1330,8 +1351,8 @@ img {
 }
 
 .project-tag {
-    padding: .2rem .65rem;
-    border: 1px solid currentColor;
+    padding: .4rem .75rem .25rem .75rem;
+    border: 0px solid currentColor;
     border-radius: 30px;
     background: rgba(255, 255, 255, .72);
     color: inherit;

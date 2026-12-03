@@ -1,0 +1,118 @@
+{
+  "adobe-xd": {
+    "label": "adobe-xd",
+    "projects": ["scopic", "ui-halo"]
+  },
+  "app": {
+    "label": "app",
+    "projects": ["itti", "scopic"]
+  },
+  "apparel": {
+    "label": "apparel",
+    "projects": ["burnerphonegoods", "emvystudio"]
+  },
+  "art": {
+    "label": "art",
+    "projects": ["hcn-001", "tzn-001"]
+  },
+  "brand": {
+    "label": "brand",
+    "projects": ["burnerphonegoods", "cgc"]
+  },
+  "branding": {
+    "label": "branding",
+    "projects": ["c7", "cpg", "emvystudio", "gilbertre", "hellore", "locksmith", "teambook"]
+  },
+  "client": {
+    "label": "client",
+    "projects": ["bumbum", "c7", "cgc", "cpg", "hellore", "locksmith", "revue", "teambook"]
+  },
+  "community": {
+    "label": "community",
+    "projects": ["bumbum", "c7"]
+  },
+  "concept": {
+    "label": "concept",
+    "projects": ["itti", "scopic", "ui-halo", "ui-receiver", "ui-xbox", "verisimilis"]
+  },
+  "design": {
+    "label": "design",
+    "projects": ["pacity"]
+  },
+  "figma": {
+    "label": "figma",
+    "projects": ["itti", "locksmith", "teambook", "ui-receiver", "ui-xbox"]
+  },
+  "fmod": {
+    "label": "fmod",
+    "projects": ["sproots"]
+  },
+  "founder": {
+    "label": "founder",
+    "projects": ["emvystudio"]
+  },
+  "game": {
+    "label": "game",
+    "projects": ["pileup", "sproots", "verisimilis"]
+  },
+  "game-jam": {
+    "label": "game-jam",
+    "projects": ["pacity", "pileup", "sproots"]
+  },
+  "halo-forge": {
+    "label": "halo-forge",
+    "projects": ["ld-cemetery", "ld-ogre", "ld-pillars"]
+  },
+  "illustrator": {
+    "label": "illustrator",
+    "projects": ["c7", "emvystudio", "itti", "locksmith", "scopic", "teambook", "ui-halo", "ui-receiver", "ui-xbox"]
+  },
+  "indesign": {
+    "label": "indesign",
+    "projects": ["teambook"]
+  },
+  "inky": {
+    "label": "inky",
+    "projects": ["verisimilis"]
+  },
+  "level-design": {
+    "label": "level-design",
+    "projects": ["ld-cemetery", "ld-ogre", "ld-pillars"]
+  },
+  "lifestyle": {
+    "label": "lifestyle",
+    "projects": ["burnerphonegoods", "emvystudio"]
+  },
+  "music": {
+    "label": "music",
+    "projects": ["hcn-001", "tzn-001"]
+  },
+  "photoshop": {
+    "label": "photoshop",
+    "projects": ["emvystudio", "locksmith", "scopic", "teambook", "ui-halo", "ui-receiver", "ui-xbox"]
+  },
+  "poster": {
+    "label": "poster",
+    "projects": ["bumbum", "revue"]
+  },
+  "prototype": {
+    "label": "prototype",
+    "projects": ["itti", "ui-halo", "verisimilis"]
+  },
+  "real-estate": {
+    "label": "real-estate",
+    "projects": ["gilbertre"]
+  },
+  "unity": {
+    "label": "unity",
+    "projects": ["pacity", "pileup", "sproots"]
+  },
+  "website": {
+    "label": "website",
+    "projects": ["locksmith"]
+  },
+  "webflow": {
+    "label": "webflow",
+    "projects": ["cpg", "locksmith"]
+  }
+}
